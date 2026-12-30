@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiszki ŁTP</title>
+<meta name="claude:search" content="Fiszki do nauki łacińskiej terminologii prawniczej: ponad sto paremii z tłumaczeniem, omówieniem i przykładem. Karta odwraca się po dotknięciu, a system pudełek Leitnera częściej pokazuje to, czego jeszcze nie umiesz. Jest tryb łacina–polski i odwrotny, filtr działów oraz wyszukiwana ściąga. Czerwień pompejańska i rzymskie kapitaliki.">
+<meta name="theme-color" content="#8e1b1b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#8e1b1b,#2a0707);--card:light-dark(#fffdf8,#1c1212);--ink:light-dark(#1a1010,#f3ece6);--mute:light-dark(#6b5a55,#b9a8a1);--on:#fff;--acc:light-dark(#0f6b4f,#3fcf9b);--bad:light-dark(#b3261e,#ff8a80);--mid:light-dark(#9a6a00,#f2c14e);--line:light-dark(#eadfd6,#3a2a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100dvh}
+button,select,input{font:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:12px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:12px 16px 32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font:700 26px/1.05 Cinzel,serif;margin:4px 0;letter-spacing:.02em}
+.tabs{display:flex;gap:6px}
+.tabs button{background:rgba(255,255,255,.14);color:#fff;padding:0 14px}
+.tabs button[aria-pressed=true]{background:#fff;color:#8e1b1b;font-weight:700}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ctrl select,.ctrl button{background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:0 10px;min-height:44px;font-size:16px}
+.ctrl select{flex:1 1 160px}
+.ctrl option{color:#000}
+.boxes{display:flex;height:10px;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.25)}
+.boxes i{display:block;height:100%}
+.legend{display:flex;justify-content:space-between;font-size:13px;opacity:.9;margin:6px 0 12px}
+</style>
+<div class="wrap">
+<header><h1>Paremie ŁTP</h1>
+<div class="tabs"><button id="tLearn" aria-pressed="true">Fiszki</button><button id="tList" aria-pressed="false">Ściąga</button></div></header>
+
+<div class="ctrl">
+<select id="cat" aria-label="Dział"></select>
+<button id="dir" aria-label="Kierunek">ŁAC → PL</button>
+<button id="hard" aria-pressed="false">Tylko trudne</button>
+</div>
+<div class="boxes" id="bar"></div>
+<div class="legend" id="leg"></div>
+
+<style>
+#learn .card{background:var(--card);color:var(--ink);border-radius:20px;min-height:52dvh;padding:22px 20px;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.35);cursor:pointer;user-select:none}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.front{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 0}
+.lat{font:700 clamp(22px,6vw,32px)/1.2 Cinzel,serif;overflow-wrap:break-word}
+.plf{font-weight:700;font-size:clamp(20px,5.5vw,28px);line-height:1.25}
+.back{border-top:1px solid var(--line);padding-top:14px;display:none}
+.card.open .back{display:block}
+.card.open .front{flex:0;padding:6px 0 14px}
+.tr{font-weight:700;font-size:19px;margin:0 0 8px}
+.om{margin:0 0 8px}
+.ex{margin:0;color:var(--mute);font-size:15px}
+.ex b{color:var(--ink)}
+.hint{text-align:center;color:var(--mute);font-size:14px}
+.card.open .hint{display:none}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.grade button{color:#fff;font-weight:700;font-size:16px;min-height:56px}
+.grade button small{display:block;font-weight:400;font-size:12px;opacity:.85}
+#g0{background:#5a0f0f;border:2px solid #ff8a80}#g1{background:#6b4a00;border:2px solid #f2c14e}#g2{background:#0b4d39;border:2px solid #3fcf9b}
+.grade[hidden]{display:none}
+.nav{display:flex;justify-content:space-between;margin-top:10px;font-size:14px}
+.nav button{background:transparent;color:#fff;text-decoration:underline;min-height:44px;padding:0 4px}
+</style>
+<section id="learn">
+<div class="card" id="card" role="button" tabindex="0" aria-label="Odwróć kartę">
+<div class="meta"><span id="mCat"></span><span id="mBox"></span></div>
+<div class="front" id="front"></div>
+<div class="hint">Dotknij, żeby odwrócić · spacja</div>
+<div class="back" id="back"></div>
+</div>
+<div class="grade" id="grade" hidden>
+<button id="g0">Nie umiem<small>wraca zaraz</small></button>
+<button id="g1">Prawie<small>wraca później</small></button>
+<button id="g2">Umiem<small>pudło wyżej</small></button>
+</div>
+<div class="nav"><button id="reset">Wyzeruj postęp</button><button id="skip">Pomiń →</button></div>
+</section>
+
+<style>
+#list{display:none}
+#q{width:100%;min-height:48px;border-radius:12px;border:0;padding:0 14px;font-size:16px;margin-bottom:10px}
+.it{background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.it h3{font:700 17px/1.25 Cinzel,serif;margin:0 0 4px}
+.it p{margin:0 0 4px;font-size:15px}
+.it .tr2{font-weight:700}
+.it .c{font-size:12px;color:var(--mute)}
+.lvl{float:right;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--line)}
+.foot{font-size:13px;opacity:.85;margin-top:16px}
+</style>
+<section id="list">
+<input id="q" type="search" placeholder="Szukaj po łacinie albo po polsku…" aria-label="Szukaj">
+<div id="items"></div>
+</section>
+<p class="foot">Pudełka Leitnera: „Umiem” przesuwa kartę wyżej, „Nie umiem” cofa ją do 1. Karty z niższych pudeł pojawiają się częściej. Postęp zapisuje się na tym telefonie. Działa offline. Pisownię kilku paremii z listy poprawiłem (np. censetur, alternativa, legitimantur, appellato).</p>
+</div>
+
+<script>
+{
+const C={g:'Zasady ogólne',t:'Tworzenie i stosowanie prawa',c:'Prawo cywilne',r:'Rodzina i spadki',p:'Proces',m:'Międzynarodowe',k:'Prawo karne'};
+// [dział, łacina, tłumaczenie, omówienie, przykład]
+const D=[
+['g','Ius est ars boni et aequi','Prawo jest sztuką tego, co dobre i słuszne.','Definicja prawa Celsusa (przytoczona przez Ulpiana w Digestach). Prawo ma służyć sprawiedliwości, a nie być tylko zbiorem przepisów.','Dziś echo w klauzulach generalnych, np. zasady współżycia społecznego (art. 5 kc).'],
+['g','Dura lex, sed lex','Twarde prawo, ale prawo.','Prawo obowiązuje i trzeba je stosować, nawet gdy w konkretnej sprawie wydaje się surowe.','Mandat za bilet skasowany minutę za późno: niemiło, ale przepis jest przepisem.'],
+['g','Summum ius, summa iniuria','Najwyższe prawo – najwyższym bezprawiem.','Cyceron. Ślepe, formalistyczne trzymanie się litery prawa może prowadzić do krzywdy. Przeciwwaga dla „dura lex”.','Sąd może odmówić ochrony prawu użytemu sprzecznie z zasadami współżycia (art. 5 kc).'],
+['g','Cessante ratione legis cessat ipsa lex','Gdy ustaje przyczyna ustawy, ustaje sama ustawa.','Przepis traci sens, gdy zniknął powód jego wydania. To postulat wobec prawodawcy i argument przy wykładni celowościowej – formalnie przepis i tak trzeba uchylić.','Obostrzenia z czasów pandemii po jej zakończeniu.'],
+['g','Iuris praecepta sunt haec: honeste vivere, alterum non laedere, suum cuique tribuere','Nakazy prawa są takie: żyć uczciwie, nie szkodzić drugiemu, oddać każdemu to, co mu się należy.','Ulpian – trzy podstawowe zasady prawa. Moralny fundament porządku prawnego.','„Alterum non laedere” to dziś podstawa odpowiedzialności za szkodę (art. 415 kc).'],
+['g','Pacta sunt servanda','Umów należy dotrzymywać.','Fundament prawa cywilnego i prawa międzynarodowego – zawarta umowa wiąże strony.','Art. 26 Konwencji wiedeńskiej o prawie traktatów: każdy traktat w mocy wiąże strony.'],
+['g','Aequitas non facit ius, sed iuri auxiliatur','Słuszność nie tworzy prawa, ale prawu pomaga.','Słuszność nie jest źródłem prawa, ale pomaga je rozsądnie stosować i interpretować.','Sąd miarkuje rażąco wygórowaną karę umowną (art. 484 § 2 kc).'],
+['g','Ius publicum','Prawo publiczne.','Reguluje stosunki z udziałem władzy państwowej – oparte na władztwie i podporządkowaniu. Ulpian: dotyczy interesu państwa.','Prawo konstytucyjne, administracyjne, karne, finansowe.'],
+['g','Ius privatum','Prawo prywatne.','Reguluje stosunki równorzędnych podmiotów. Ulpian: dotyczy korzyści jednostek.','Prawo cywilne, rodzinne, handlowe.'],
+['g','Ius cogens','Prawo bezwzględnie obowiązujące.','Normy, których strony nie mogą wyłączyć ani zmienić umową. Czynność sprzeczna z nimi jest nieważna.','Sprzedaż nieruchomości wymaga aktu notarialnego; w prawie międzynarodowym – zakaz ludobójstwa.'],
+['g','Ius dispositivum','Prawo względnie obowiązujące.','Normy stosowane tylko wtedy, gdy strony nie umówiły się inaczej. Charakterystyczny zwrot: „chyba że strony postanowiły inaczej”.','Miejsce spełnienia świadczenia (art. 454 kc).'],
+['g','Qui suo iure utitur, neminem laedit','Kto korzysta ze swego prawa, nikomu nie szkodzi.','Wykonywanie przysługującego prawa nie jest bezprawne. Granica: nadużycie prawa podmiotowego (art. 5 kc).','Sąsiad stawia legalny dom na swojej działce i zasłania Ci widok – nie odpowiada.'],
+['g','Ex lege','Z mocy prawa.','Skutek prawny następuje automatycznie, z samej ustawy, bez czynności stron czy decyzji organu.','Wspólność majątkowa małżonków powstaje ex lege z chwilą ślubu.'],
+
+['t','Lex retro non agit','Prawo nie działa wstecz.','Zakaz retroakcji – element zasady demokratycznego państwa prawnego (art. 2 Konstytucji). W prawie karnym bezwzględny (art. 42 Konstytucji).','Nowa, wyższa stawka podatku nie może objąć dochodów z zeszłego roku.'],
+['t','Cuius est condere, eius est abrogare','Kto ma prawo stanowić, ten ma prawo uchylać.','Akt prawny może uchylić organ, który go wydał (albo organ wyższy). Organ niższy nie uchyli aktu wyższego.','Ustawę uchyla Sejm, nie minister.'],
+['t','Eius est interpretari leges, cuius est condere','Do tego należy wykładnia ustaw, kto je stanowi.','Podstawa wykładni autentycznej – dokonanej przez twórcę aktu; jest ona powszechnie wiążąca.','Organ, który wydał przepis, wyjaśnia jego sens w trybie dla niego właściwym.'],
+['t','Ignorantia iuris nocet','Nieznajomość prawa szkodzi.','Nie można się bronić tym, że nie znało się ogłoszonego przepisu. Wyjątek w kk: usprawiedliwiony błąd co do bezprawności (art. 30 kk).','„Nie wiedziałam, że tu nie wolno parkować” – nie zwalnia z mandatu.'],
+['t','Lex posterior derogat legi priori','Ustawa późniejsza uchyla wcześniejszą.','Kolizyjna reguła chronologiczna – działa przy aktach tej samej rangi.','Nowa ustawa reguluje sprawę inaczej niż stara – stosujemy nową.'],
+['t','Lex specialis derogat legi generali','Ustawa szczególna uchyla ogólną.','Kolizyjna reguła merytoryczna (treściowa) – przepis szczególny ma pierwszeństwo przed ogólnym.','Do umowy o pracę najpierw stosujemy Kodeks pracy, a nie ogólne przepisy kc.'],
+['t','Lex superior derogat legi inferiori','Ustawa wyższa uchyla niższą.','Kolizyjna reguła hierarchiczna – akt wyższej rangi ma pierwszeństwo.','Konstytucja > ustawa > rozporządzenie.'],
+['t','Lex posterior generalis non derogat legi priori speciali','Ustawa późniejsza ogólna nie uchyla wcześniejszej szczególnej.','Rozstrzyga konflikt reguł kolizyjnych: reguła specialis wygrywa z regułą posterior.','Nowa ogólna ustawa nie znosi automatycznie starszego przepisu szczególnego.'],
+['t','Iuxta legem','Zgodnie z ustawą.','Działanie (lub zwyczaj) zgodne z ustawą, mieszczące się w jej ramach.','Para do zapamiętania z contra i praeter legem.'],
+['t','Contra legem','Wbrew ustawie.','Działanie, wykładnia lub zwyczaj sprzeczne z ustawą. Wykładnia contra legem jest niedopuszczalna; zwyczaj contra legem nie tworzy prawa.','Sąd nie może „zinterpretować” przepisu tak, by mówił coś odwrotnego.'],
+['t','Praeter legem','Obok (poza) ustawą.','Dotyczy spraw, których ustawa nie reguluje – luki. Zwyczaj praeter legem może prawo uzupełniać.','Zwyczaj handlowy wypełniający kwestię, o której ustawa milczy.'],
+['t','Clara non sunt interpretanda','Jasne nie wymaga wykładni.','Gdy tekst przepisu jest jasny, nie trzeba go interpretować. Współcześnie krytykowane („omnia sunt interpretanda” – to, że przepis jest jasny, wychodzi dopiero z wykładni).','Klasyczny spór szkół wykładni – warto znać obie strony.'],
+['t','Abrogata lege abrogante non reviviscit lex abrogata','Uchylenie ustawy uchylającej nie przywraca mocy ustawie uchylonej.','Raz uchylony przepis nie „ożywa” sam, gdy uchylono akt, który go uchylił.','Ustawa B uchyliła A. Potem uchylono B. A nadal nie obowiązuje.'],
+['t','Exclusa censentur omnia, quae lex enumerando non inclusit','Uważa się za wyłączone wszystko, czego ustawa, wyliczając, nie objęła.','Wyliczenie zamknięte (enumeratywne) – czego nie ma na liście, to nie jest objęte. Podstawa wnioskowania a contrario.','Uwaga: przy „w szczególności” wyliczenie jest przykładowe i ta reguła nie działa.'],
+['t','Lex non obligat nisi promulgata','Ustawa nie obowiązuje, jeśli nie została ogłoszona.','Ogłoszenie (promulgacja) w dzienniku urzędowym to warunek wejścia w życie (art. 88 Konstytucji). Zwykle z vacatio legis.','Ustawa uchwalona i podpisana, ale nieopublikowana w Dzienniku Ustaw – jeszcze nie wiąże.'],
+['t','Dies a quo','Dzień, od którego.','Początek biegu terminu. Termin w dniach liczy się bez dnia zdarzenia (art. 111 § 2 kc).','Wyrok doręczony w poniedziałek – liczysz od wtorku.'],
+['t','Dies ad quem','Dzień, do którego.','Koniec biegu terminu – ostatni dzień na dokonanie czynności.','Para do „dies a quo”.'],
+
+['c','Res omnium communes','Rzeczy wspólne wszystkim.','Rzeczy, z których każdy może korzystać i których nie można zawłaszczyć na własność.','Powietrze, woda płynąca, morze.'],
+['c','Superficies solo cedit','Co jest na powierzchni, przypada gruntowi.','Budynek i inne części składowe trwale związane z gruntem należą do właściciela gruntu (art. 48 kc). Wyjątek: użytkowanie wieczyste.','Budujesz altanę na działce kolegi – altana jest jego.'],
+['c','Nemo plus iuris in alium transferre potest quam ipse habet','Nikt nie może przenieść na drugiego więcej praw, niż sam ma.','Zbywca nie przekaże prawa, którego nie ma. Wyjątki: nabycie w dobrej wierze (art. 169 kc), rękojmia wiary publicznej ksiąg wieczystych.','Złodziej nie przeniesie własności roweru.'],
+['c','Nemo sibi ipse causam possessionis mutare potest','Nikt sam sobie nie może zmienić podstawy posiadania.','Samo postanowienie nie zmienia rodzaju posiadania – posiadacz zależny nie staje się samoistnym „bo tak chce”. Ważne przy zasiedzeniu.','Najemca, który uzna mieszkanie za swoje, nie zaczyna biegu zasiedzenia.'],
+['c','Traditio corporalis','Wydanie fizyczne.','Przeniesienie posiadania przez fizyczne przekazanie rzeczy z rąk do rąk.','Sprzedawca wręcza Ci książkę.'],
+['c','Longa manu traditio','Wydanie „długą ręką”.','Przeniesienie posiadania bez fizycznego wręczenia – przez wskazanie rzeczy lub wydanie środków dających władztwo (art. 348 kc).','Wręczenie kluczy do mieszkania albo pokazanie działki z daleka.'],
+['c','Brevi manu traditio','Wydanie „krótką ręką”.','Nabywca już trzyma rzecz (np. jako najemca) i na podstawie samej umowy staje się posiadaczem samoistnym (art. 351 kc).','Kupujesz od właściciela mieszkanie, które od lat wynajmujesz.'],
+['c','Conditio sine qua non','Warunek, bez którego nie.','Teoria ekwiwalencji: przyczyną jest każde zdarzenie, bez którego skutek by nie nastąpił. Punkt wyjścia do badania związku przyczynowego.','Test: „gdyby nie X, czy Y by się stało?”.'],
+['c','Vis maior','Siła wyższa.','Zdarzenie zewnętrzne, nieprzewidywalne i niemożliwe do zapobieżenia. Zwalnia z odpowiedzialności, np. przy ryzyku (art. 435 kc).','Powódź, trzęsienie ziemi.'],
+['c','Impossibilium nulla obligatio est','Nie ma zobowiązania do rzeczy niemożliwych.','Umowa o świadczenie od początku niemożliwe jest nieważna (art. 387 kc).','Sprzedaż konia, który już padł.'],
+['c','Genus perire non censetur','Uważa się, że gatunek nie ginie.','Przy rzeczach oznaczonych co do gatunku zniszczenie danej partii nie zwalnia dłużnika – musi dostarczyć inne. Inaczej przy rzeczy oznaczonej co do tożsamości.','100 kg ziemniaków spłonęło w magazynie – sprzedawca kupuje inne.'],
+['c','Damnum emergens','Strata rzeczywista.','Zmniejszenie majątku poszkodowanego – element szkody (art. 361 § 2 kc).','Koszt naprawy rozbitego auta.'],
+['c','Lucrum cessans','Utracone korzyści.','To, co poszkodowany by zyskał, gdyby nie szkoda – drugi element szkody (art. 361 § 2 kc).','Taksówkarz nie zarabia, kiedy auto stoi w warsztacie.'],
+['c','Obligatio alternativa','Zobowiązanie przemienne.','Dłużnik ma spełnić jedno z kilku świadczeń; wybór zwykle należy do dłużnika (art. 365 kc). Gdy jedno stanie się niemożliwe, zostaje drugie.','„Dam Ci rower albo 500 zł” – oba są w zobowiązaniu.'],
+['c','Facultas alternativa','Upoważnienie przemienne.','Należy się jedno świadczenie, ale dłużnik może się zwolnić, spełniając inne. Gdy główne stanie się niemożliwe, zobowiązanie wygasa – to różnica wobec obligatio alternativa.','Dług w walucie obcej można spłacić w złotych (art. 358 kc).'],
+['c','Dolus / culpa','Wina umyślna (zamiar, podstęp) / wina nieumyślna (niedbalstwo).','Dwie postacie winy. Culpa lata (rażące niedbalstwo) Rzymianie zrównywali z dolus: „culpa lata dolo aequiparatur”.','Celowo stłuczony wazon vs. strącony przez nieuwagę.'],
+['c','Emptio rei speratae / emptio spei','Kupno rzeczy spodziewanej / kupno nadziei.','Rei speratae: umowa warunkowa – jeśli rzecz nie powstanie, nie płacisz. Spei: płacisz bez względu na wynik, ryzyko jest po stronie kupującego.','Przyszłe zbiory z pola vs. „to, co wyciągnie sieć rybaka”.'],
+['c','Res extra commercium','Rzeczy wyjęte z obrotu.','Rzeczy, które nie mogą być przedmiotem obrotu prywatnego.','W Rzymie rzeczy święte i publiczne; dziś np. narkotyki, organy ludzkie.'],
+['c','Cuius commodum, eius periculum','Czyja korzyść, tego ryzyko.','Kto czerpie korzyści z rzeczy, ten ponosi ryzyko jej przypadkowej utraty. Przy sprzedaży ryzyko przechodzi na kupującego z wydaniem rzeczy (art. 548 kc).','Auto odebrane z salonu spłonęło od pioruna – strata kupującego.'],
+['c','Sine pretio nulla venditio','Bez ceny nie ma sprzedaży.','Cena w pieniądzu to element istotny (essentialia negotii) umowy sprzedaży (art. 535 kc). Bez niej to darowizna albo zamiana.','„Sprzedam Ci za darmo” – to nie sprzedaż.'],
+['c','Et non facere facere est','I niedziałanie jest działaniem.','Zaniechanie też może być czynem i rodzić odpowiedzialność – w karnym, gdy ciąży prawny obowiązek zapobieżenia skutkowi (art. 2 kk).','Ratownik, który patrzy, jak ktoś tonie.'],
+
+['r','Nasciturus pro iam nato habetur','Poczęty uważany jest za już urodzonego.','Pełna formuła: „…quotiens de commodis eius agitur” – gdy chodzi o jego korzyść. Dziecko poczęte może być spadkobiercą, jeśli urodzi się żywe (art. 927 § 2 kc).','Ojciec umiera przed narodzinami dziecka – dziecko dziedziczy.'],
+['r','Cum viribus hereditatis','W granicach sił spadku.','Odpowiedzialność za długi spadkowe ograniczona do wartości spadku – przyjęcie z dobrodziejstwem inwentarza (dziś domyślne, art. 1015 § 2 kc).','Spadek wart 50 tys., długi 80 tys. – płacisz najwyżej 50 tys.'],
+['r','Matrimoniale foedus','Przymierze małżeńskie.','Kanoniczne określenie małżeństwa (kan. 1055 KPK) – wspólnota całego życia mężczyzny i kobiety.','Słowo foedus = przymierze, umowa (stąd „federacja”).'],
+['r','Matrimonia libera esse debent','Małżeństwa powinny być wolne.','Zawarcie małżeństwa wymaga swobodnej zgody. Brak świadomości, błąd co do tożsamości lub groźba to podstawy unieważnienia (art. 15¹ kro).','Ślub pod groźbą – można żądać unieważnienia.'],
+['r','Matrimonium ratum et consummatum','Małżeństwo zawarte i dopełnione.','W prawie kanonicznym ważne i skonsumowane małżeństwo jest nierozerwalne – żadna ludzka władza go nie rozwiąże (kan. 1141). Małżeństwo niedopełnione (ratum non consummatum) może rozwiązać papież.','Ratum = ważnie zawarte, consummatum = dopełnione.'],
+['r','Separatio quoad torum et mensam','Rozdział od łoża i stołu.','Separacja – małżeństwo trwa, ale ustaje wspólne pożycie (dziś art. 61¹ kro).','Separacja to nie rozwód: nie można zawrzeć nowego małżeństwa.'],
+['r','Mater semper certa est','Matka jest zawsze pewna.','Macierzyństwo wynika z faktu porodu. Art. 61⁹ kro: matką jest kobieta, która urodziła dziecko.','Dotyczy także urodzenia z komórki jajowej innej kobiety.'],
+['r','Pater est, quem nuptiae demonstrant','Ojcem jest ten, na kogo wskazuje małżeństwo.','Domniemanie ojcostwa męża matki – gdy dziecko urodziło się w trakcie małżeństwa lub do 300 dni po jego ustaniu (art. 62 kro).','Para do „mater semper certa est”: matka pewna, ojciec domniemany.'],
+['r','Filii illegitimi legitimantur per subsequens matrimonium parentum','Dzieci nieślubne zostają uprawnione przez późniejsze małżeństwo rodziców.','Legitymacja dzieci pozamałżeńskich przez ślub rodziców (instytucja rzymska i kanoniczna). Dziś w Polsce status dzieci jest równy.','Rodzice biorą ślub po narodzinach dziecka.'],
+
+['p','Sententia facit ius inter partes','Wyrok tworzy prawo między stronami.','Wyrok wiąże strony danego postępowania, a nie ogół. W Polsce brak formalnej mocy precedensu (inaczej niż w common law).','Wyrok w Twojej sprawie z sąsiadem nie wiąże innych sąsiadów.'],
+['p','Nemo iudex in propria causa','Nikt nie może być sędzią we własnej sprawie.','Podstawa wyłączenia sędziego z mocy ustawy (art. 48 kpc, art. 40 kpk) – gwarancja bezstronności.','Sędzia nie sądzi sprawy swojej żony.'],
+['p','Ei incumbit probatio, qui dicit, non qui negat','Ciężar dowodu spoczywa na tym, kto twierdzi, a nie na tym, kto zaprzecza.','Kto wywodzi skutki prawne z faktu, musi go udowodnić (art. 6 kc).','Twierdzisz, że pożyczyłaś koledze 1000 zł – to Ty to udowadniasz.'],
+['p','Ne eat iudex ultra petita partium','Niech sędzia nie wychodzi ponad żądania stron.','Sąd nie może zasądzić ponad żądanie (art. 321 kpc). Wyjątki: m.in. sprawy alimentacyjne i z zakresu prawa pracy.','Żądasz 5 tys. – sąd nie zasądzi 7 tys.'],
+['p','Privilegium fori','Przywilej sądowy.','Prawo określonej grupy do bycia sądzonym przez szczególny sąd zamiast powszechnego.','Duchowni przed sądami kościelnymi; żołnierze przed sądami wojskowymi.'],
+['p','Actor sequitur forum rei','Powód podąża za sądem pozwanego.','Właściwość ogólna: pozew wnosi się do sądu miejsca zamieszkania pozwanego (art. 27 kpc).','Mieszkasz w Gdyni, pozwany w Krakowie – pozywasz w Krakowie.'],
+['p','Acta publica probant se ipsa','Dokumenty urzędowe dowodzą same za siebie.','Domniemanie autentyczności i prawdziwości dokumentu urzędowego (art. 244, 252 kpc). Kto je kwestionuje, musi to udowodnić.','Akt urodzenia z USC.'],
+['p','Lex fori processualis','Prawo procesowe miejsca sądu.','Sąd zawsze stosuje własną procedurę, nawet gdy merytorycznie orzeka na podstawie prawa obcego.','Polski sąd stosuje prawo niemieckie do umowy, ale proceduje według kpc.'],
+['p','Audiatur et altera pars','Niech będzie wysłuchana i druga strona.','Zasada kontradyktoryjności i prawa do obrony – każda strona musi móc się wypowiedzieć.','Sąd nie wyda wyroku, nie dając pozwanemu szansy na odpowiedź.'],
+['p','Domini litis','Panowie sporu.','Strony decydują o przedmiocie i losie procesu (zasada dyspozycyjności).','Mogą cofnąć pozew, zawrzeć ugodę, uznać powództwo.'],
+['p','Nemo iudex sine actore','Nie ma sędziego bez powoda.','Sąd nie działa z własnej inicjatywy – potrzebny jest pozew lub skarga (zasada skargowości, art. 14 kpk).','Sąd sam nie wytoczy sprawy o zapłatę.'],
+['p','Ante litem natam','Przed powstaniem sporu.','Czynności lub okoliczności sprzed wszczęcia procesu.','Umowa o właściwość sądu zawarta jeszcze przed konfliktem.'],
+['p','Post litem natam','Po powstaniu sporu.','Czynności lub okoliczności po wszczęciu procesu.','Para do „ante litem natam”.'],
+['p','Ne bis in idem','Nie dwa razy w tej samej sprawie.','Zakaz ponownego orzekania w sprawie już prawomocnie rozstrzygniętej – powaga rzeczy osądzonej (res iudicata).','Przegrałaś proces o zapłatę – nie pozwiesz drugi raz o to samo.'],
+['p','Error in iudicando','Błąd w orzekaniu.','Błąd merytoryczny: w wykładni lub zastosowaniu prawa materialnego albo w ustaleniach faktycznych.','Sąd źle zinterpretował przepis kc.'],
+['p','Error in procedendo','Błąd w postępowaniu.','Naruszenie przepisów procesowych.','Wadliwe doręczenie wezwania, nienależyta obsada sądu.'],
+['p','Appellatione extinguitur iudicatum','Apelacja wygasza wyrok.','Wniesienie apelacji sprawia, że wyrok nie staje się prawomocny (skutek suspensywny).','Wyrok I instancji „wisi” do rozpatrzenia apelacji.'],
+['p','Reformatio in peius iudici appellato non licet','Sądowi odwoławczemu nie wolno zmienić orzeczenia na niekorzyść odwołującego się.','Zakaz reformationis in peius (art. 434 kpk, art. 384 kpc) – nie można ucierpieć tylko dlatego, że się odwołało.','Odwołuje się tylko oskarżony – nie dostanie wyższej kary.'],
+
+['m','Comitas gentium','Kurtuazja międzynarodowa.','Zachowania państw wynikające z grzeczności i zwyczaju, a nie z obowiązku prawnego.','Ceremoniał przy powitaniu delegacji zagranicznej.'],
+['m','Lex loci delicti commissi','Prawo miejsca popełnienia czynu.','Łącznik w prawie prywatnym międzynarodowym przy czynach niedozwolonych oraz podstawa jurysdykcji karnej (zasada terytorialności).','Wypadek w Niemczech – ocena według prawa niemieckiego.'],
+['m','Delictum iuris gentium','Przestępstwo prawa narodów.','Przestępstwa międzynarodowe, które może ścigać każde państwo – jurysdykcja uniwersalna.','Piractwo, ludobójstwo, zbrodnie wojenne.'],
+['m','Ius sanguinis','Prawo krwi.','Obywatelstwo nabywa się po rodzicach, niezależnie od miejsca urodzenia.','Polska – dziecko Polaków urodzone w Londynie jest Polakiem.'],
+['m','Ius soli','Prawo ziemi.','Obywatelstwo przez urodzenie na terytorium państwa.','USA – urodzenie w Stanach daje obywatelstwo.'],
+['m','Persona non grata','Osoba niepożądana.','Państwo przyjmujące może w każdej chwili, bez uzasadnienia, uznać dyplomatę za niepożądanego; państwo wysyłające musi go odwołać (art. 9 Konwencji wiedeńskiej o stosunkach dyplomatycznych).','Wydalenie dyplomaty po aferze szpiegowskiej.'],
+
+['k','Delictum','Przestępstwo (w Rzymie – delikt prywatny).','W Rzymie czyn niedozwolony ścigany przez pokrzywdzonego, karany głównie karą pieniężną. Dziś „delikt” to w cywilnym czyn niedozwolony (art. 415 kc).','Para do „crimen”: prywatne vs. publiczne.'],
+['k','Crimen','Przestępstwo publiczne.','W Rzymie czyn godzący w interes publiczny, ścigany przez państwo. Dziś – przestępstwo w sensie karnym.','Zdrada stanu, zabójstwo.'],
+['k','Corpus delicti','Ciało przestępstwa.','Materialne ślady i dowody popełnienia przestępstwa: przedmiot czynu, narzędzie, skutki.','Nóż z odciskami palców.'],
+['k','Nullum crimen, nulla poena sine lege poenali anteriori','Nie ma przestępstwa ani kary bez wcześniejszej ustawy karnej.','Zasada legalizmu w prawie karnym (art. 42 Konstytucji, art. 1 kk) – karać można tylko za czyn zabroniony w chwili jego popełnienia.','Nowe przestępstwo nie obejmie czynów sprzed wejścia ustawy w życie.'],
+['k','Vis absoluta','Przymus absolutny (fizyczny).','Wyłącza czyn w ogóle – człowiek jest tylko narzędziem w cudzych rękach. Brak czynu = brak przestępstwa.','Ktoś przytrzymuje Ci rękę i naciska Twoim palcem spust.'],
+['k','Vis compulsiva','Przymus względny (psychiczny).','Groźba lub presja: człowiek działa, ale pod naciskiem. Może wyłączyć lub ograniczyć winę (np. stan wyższej konieczności, art. 26 kk).','„Otwórz sejf, bo zrobimy krzywdę Twojemu dziecku”.'],
+['k','Dolus directus','Zamiar bezpośredni.','Sprawca chce popełnić czyn zabroniony (art. 9 § 1 kk).','Strzela, bo chce zabić.'],
+['k','Dolus directus repentinus','Zamiar nagły.','Postać zamiaru bezpośredniego: powstaje nagle, pod wpływem impulsu, i jest od razu realizowany.','Uderzenie w czasie nagłej kłótni.'],
+['k','Dolus directus praemeditatus','Zamiar przemyślany (premedytacja).','Postać zamiaru bezpośredniego: po namyśle i planowaniu. Zwykle oceniany surowiej.','Tygodnie przygotowań do napadu.'],
+['k','Dolus eventualis','Zamiar ewentualny.','Sprawca przewiduje możliwość popełnienia czynu zabronionego i na to się godzi (art. 9 § 1 kk).','Strzela do ofiary w tłumie, godząc się, że trafi kogoś innego.'],
+['k','Culpa dolo exorta','Wina wynikła z zamiaru.','Kombinacja winy: umyślny czyn podstawowy + nieumyślny, cięższy skutek (art. 9 § 3 kk).','Umyślne pobicie, po którym ofiara nieumyślnie umiera (art. 156 § 3 kk).'],
+['k','In dubio pro reo','W razie wątpliwości – na korzyść oskarżonego.','Niedających się usunąć wątpliwości nie rozstrzyga się na niekorzyść oskarżonego (art. 5 § 2 kpk).','Nie da się ustalić, kto prowadził auto – nie można przyjąć, że oskarżony.'],
+['k','Accusare nemo se debet (nisi coram Deo)','Nikt nie musi oskarżać samego siebie (chyba że przed Bogiem).','Oskarżony nie musi dowodzić swojej niewinności ani dostarczać dowodów przeciwko sobie; ma prawo do milczenia (art. 74 kpk).','„Odmawiam składania wyjaśnień” – i to jest w porządku.'],
+['k','Dolus non praesumitur','Zamiaru się nie domniemywa.','Umyślność trzeba udowodnić, nie można jej zakładać. W cywilnym – domniemanie dobrej wiary (art. 7 kc).','Sama szkoda nie dowodzi, że ktoś działał celowo.'],
+['k','Affectus punitur, etsi non sequatur effectus','Zamiar jest karany, choćby nie nastąpił skutek.','Podstawa karalności usiłowania (art. 13 kk).','Strzelił i chybił – odpowiada za usiłowanie zabójstwa.'],
+['k','Ne bis in idem crimen iudicetur','Niech nie będzie dwa razy sądzone to samo przestępstwo.','Nikt nie może być ponownie sądzony za ten sam czyn, jeśli sprawa została prawomocnie zakończona (art. 17 § 1 pkt 7 kpk).','Uniewinniony nie stanie drugi raz przed sądem za ten sam czyn.'],
+['k','Confessio est regina probationum','Przyznanie się jest królową dowodów.','Zasada procesu inkwizycyjnego (wymuszano przyznanie torturami). Dziś odrzucona – wyjaśnienia oskarżonego ocenia się swobodnie, jak każdy inny dowód.','Samo „przyznaję się” nie wystarczy do skazania.'],
+['k','Vim vi repellere licet','Siłę wolno odpierać siłą.','Podstawa obrony koniecznej (art. 25 kk) – odpieranie bezpośredniego, bezprawnego zamachu na dobro prawne.','Odpychasz napastnika, który rzuca się na Ciebie z pięściami.'],
+['k','Lex perfecta','Ustawa doskonała.','Rzymska klasyfikacja według sankcji: czynność sprzeczna z ustawą jest nieważna.','Pozostałe: lex minus quam perfecta (ważna, ale z karą), lex imperfecta (bez sankcji).'],
+['k','Lex plus quam perfecta','Ustawa więcej niż doskonała.','Czynność sprzeczna z ustawą jest nieważna, a do tego naruszający podlega karze.','Nieważność + kara = „więcej niż doskonała”.']
+];
+// lex perfecta pasuje do teorii prawa – przenieś do działu t
+D.forEach(d=>{if(d[1].startsWith('Lex perfecta')||d[1].startsWith('Lex plus'))d[0]='t'});
+
+const K='ltp-fiszki-v1',$=i=>document.getElementById(i);
+let S={b:{},dir:0,cat:'',hard:0};
+try{const x=JSON.parse(localStorage.getItem(K));if(x)S=Object.assign(S,x)}catch(e){}
+const h=window.claude?.hot;if(h?.data?.b)S=Object.assign(S,h.data);
+h?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const key=i=>i+':'+S.dir, box=i=>S.b[key(i)]||0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pool=()=>D.map((d,i)=>i).filter(i=>(!S.cat||D[i][0]===S.cat)&&(!S.hard||box(i)<2));
+let cur=-1,recent=[];
+
+$('cat').innerHTML='<option value="">Wszystkie działy ('+D.length+')</option>'+Object.entries(C).map(([k,v])=>`<option value="${k}">${v} (${D.filter(d=>d[0]===k).length})</option>`).join('');
+$('cat').value=S.cat;
+
+function pick(){
+  const p=pool();if(!p.length){cur=-1;return}
+  const cand=p.filter(i=>!recent.includes(i));const L=cand.length?cand:p;
+  const w=L.map(i=>[0,1,2,3,4].map(b=>[16,8,4,2,1][b])[box(i)]);
+  let r=Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let j=0;j<L.length;j++){r-=w[j];if(r<=0){cur=L[j];break}}
+  if(r>0)cur=L[L.length-1];
+  recent.push(cur);if(recent.length>Math.min(6,p.length-1))recent.shift();
+}
+function stats(){
+  const p=pool().length?D.map((d,i)=>i).filter(i=>!S.cat||D[i][0]===S.cat):[];
+  const n=[0,0,0,0,0];p.forEach(i=>n[box(i)]++);
+  const col=['#ff8a80','#f2c14e','#ffe08a','#8de0bf','#3fcf9b'];
+  $('bar').innerHTML=n.map((c,b)=>`<i style="width:${p.length?c/p.length*100:0}%;background:${col[b]}"></i>`).join('');
+  $('leg').innerHTML=`<span>Nowe/trudne: ${n[0]+n[1]}</span><span>W trakcie: ${n[2]+n[3]}</span><span>Opanowane: ${n[4]}</span>`;
+}
+function show(){
+  const card=$('card');card.classList.remove('open');$('grade').hidden=true;
+  if(cur<0){$('front').innerHTML='<div class="plf">Brak trudnych kart w tym dziale. Brawo!</div>';$('back').innerHTML='';$('mCat').textContent='';$('mBox').textContent='';stats();return}
+  const [c,l,t,o,e]=D[cur];
+  $('mCat').textContent=C[c];$('mBox').textContent='Pudło '+(box(cur)+1)+'/5';
+  $('front').innerHTML=S.dir?`<div class="plf">${esc(t)}</div>`:`<div class="lat">${esc(l)}</div>`;
+  $('back').innerHTML=(S.dir?`<p class="tr" style="font-family:Cinzel,serif">${esc(l)}</p>`:`<p class="tr">${esc(t)}</p>`)+`<p class="om">${esc(o)}</p>`+(e?`<p class="ex"><b>Przykład:</b> ${esc(e)}</p>`:'');
+  $('dir').textContent=S.dir?'PL → ŁAC':'ŁAC → PL';
+  $('hard').setAttribute('aria-pressed',S.hard?'true':'false');$('hard').style.background=S.hard?'#fff':'';$('hard').style.color=S.hard?'#8e1b1b':'';
+  stats();
+}
+function flip(){if(cur<0)return;$('card').classList.toggle('open');$('grade').hidden=!$('card').classList.contains('open')}
+function grade(g){if(cur<0)return;const k=key(cur),b=box(cur);S.b[k]=g===0?0:g===1?Math.max(1,b)===b?b:1:Math.min(4,b+1);if(g===0){recent=recent.filter(i=>i!==cur).slice(-2);recent.push(cur)}save();next()}
+function next(){pick();show()}
+$('card').addEventListener('click',flip);
+$('g0').addEventListener('click',()=>grade(0));$('g1').addEventListener('click',()=>grade(1));$('g2').addEventListener('click',()=>grade(2));
+$('skip').addEventListener('click',next);
+$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){S.b={};save();b.textContent='Wyzeruj postęp';delete b.dataset.c;next()}else{b.dataset.c=1;b.textContent='Na pewno? Dotknij jeszcze raz';setTimeout(()=>{if(b.dataset.c){delete b.dataset.c;b.textContent='Wyzeruj postęp'}},3000)}});
+$('cat').addEventListener('change',e=>{S.cat=e.target.value;recent=[];save();next();renderList()});
+$('dir').addEventListener('click',()=>{S.dir=S.dir?0:1;save();next()});
+$('hard').addEventListener('click',()=>{S.hard=S.hard?0:1;save();next()});
+addEventListener('keydown',e=>{if($('learn').style.display==='none'||e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}else if($('card').classList.contains('open')&&'123'.includes(e.key))grade(+e.key-1);else if(e.key==='ArrowRight')next()});
+
+function renderList(){
+  const q=$('q').value.toLowerCase().trim();
+  const rows=D.map((d,i)=>[d,i]).filter(([d])=>(!S.cat||d[0]===S.cat)&&(!q||(d[1]+' '+d[2]+' '+d[3]).toLowerCase().includes(q)));
+  $('items').innerHTML=rows.map(([d,i])=>`<div class="it"><span class="lvl">${box(i)+1}/5</span><h3>${esc(d[1])}</h3><p class="tr2">${esc(d[2])}</p><p>${esc(d[3])}</p>${d[4]?`<p class="c">Przykład: ${esc(d[4])}</p>`:''}<p class="c">${C[d[0]]}</p></div>`).join('')||'<p>Nic nie znaleziono.</p>';
+}
+$('q').addEventListener('input',renderList);
+function tab(l){$('learn').style.display=l?'':'none';$('list').style.display=l?'none':'block';$('tLearn').setAttribute('aria-pressed',l);$('tList').setAttribute('aria-pressed',!l);if(!l)renderList()}
+$('tLearn').addEventListener('click',()=>tab(true));$('tList').addEventListener('click',()=>tab(false));
+addEventListener('claude:export',e=>e.detail.setRows('#items',D.map(d=>({'Paremia':d[1],'Tłumaczenie':d[2],'Omówienie':d[3],'Przykład':d[4],'Dział':C[d[0]]}))));
+next();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
